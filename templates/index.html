@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA 问答系统</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>会话列表</h2>
+        <button class="btn-new-session" id="btnNewSession" title="新建会话">+</button>
+      </div>
+      <div class="session-list" id="sessionList"></div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <div class="chat-header" id="chatHeader">
+        <div class="chat-title">
+          <button class="btn-toggle-sidebar" id="btnToggleSidebar" title="切换侧栏">&#9776;</button>
+          <span id="currentSessionTitle">QA 问答系统</span>
+        </div>
+        <div class="chat-controls">
+          <span class="status-dot" id="statusDot" title="检查连接状态"></span>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-hint">
+          <p>欢迎使用 QA 问答系统</p>
+          <small>在下方输入问题开始对话，系统会自动检索知识库并智能回答</small>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-wrapper">
+          <div class="input-top-bar">
+            <span class="input-model-label">模型</span>
+            <div class="custom-select" id="modelSelectWrap">
+              <button class="custom-select-btn" id="modelSelectBtn" type="button">
+                <span id="modelSelectText">qwen3:8b</span>
+                <span class="custom-select-arrow">&#9660;</span>
+              </button>
+              <ul class="custom-select-options" id="modelSelectOptions">
+                <li class="custom-option" data-value="qwen3:8b">qwen3:8b</li>
+                <li class="custom-option" data-value="qwen2.5:0.5b">qwen2.5:0.5b</li>
+              </ul>
+            </div>
+          </div>
+          <textarea id="questionInput" rows="4" placeholder="输入你的问题... (Shift+Enter 发送)"></textarea>
+          <button class="btn-send" id="btnSend" title="发送">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
