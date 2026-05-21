@@ -30,7 +30,7 @@ ollama pull nomic-embed-text
 
 # 3. 将文档放入 docs/rag/ 目录
 
-# 4. 启动应用
+# 4. 启动应用(命令行或IDE)
 py -3.10 app.py
 
 # 5. 打开浏览器访问
